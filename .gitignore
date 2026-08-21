@@ -1,0 +1,5 @@
+.cursor/
+combined-preview-only/
+__pycache__/
+*.pyc
+.DS_Store
