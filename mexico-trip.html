@@ -288,7 +288,7 @@
   .destinations{
     position:relative; color:var(--white);
     background:linear-gradient(180deg, rgba(2,12,69,0.55), rgba(2,10,40,0.9)),
-      url('https://images.unsplash.com/photo-1779814111290-fdd5f40daa33?q=80&w=2400&auto=format&fit=crop') center/cover no-repeat;
+      url('assets/images/boat-greek-coastline.jpg') center/cover no-repeat;
   }
   .destinations h2{color:var(--white); max-width:680px;}
   .dest-intro{font-size:1.14rem; color:rgba(255,255,255,0.92); margin-top:0.4rem;}
@@ -407,6 +407,9 @@
     padding-top:2.2rem; font-size:0.88rem; color:rgba(234,242,240,0.55);
   }
   .footer-bottom .dot{opacity:0.5; margin:0 0.7em;}
+  .footer-contact-info{ margin:1rem 0 0.4rem; }
+  .footer-contact-info p{ margin:0 0 0.35rem; font-size:0.88rem; color:rgba(234,242,240,0.72); }
+  .footer-contact-info strong{ color:rgba(234,242,240,0.9); }
   @media (max-width:800px){ .footer-top{grid-template-columns:1fr; gap:2.2rem;} }
 
   /* ---------- reveal ---------- */
@@ -579,6 +582,98 @@
   .final-cta-inner .ctas{ display:flex; gap:1rem; flex-wrap:wrap; }
 
 
+
+  /* ── itinerary ── */
+  .itinerary{ padding:5rem 0; }
+  .itin-list{ margin-top:2.4rem; border-top:1px solid var(--line); }
+  .itin-item{ border-bottom:1px solid var(--line); }
+  .itin-btn{
+    width:100%; background:none; border:none; cursor:pointer;
+    display:flex; align-items:center; gap:1.2rem;
+    padding:1.25rem 0; text-align:left; font-family:var(--body);
+  }
+  .itin-day-label{
+    flex-shrink:0; min-width:6.5rem;
+    font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--navy-purple); background:var(--lemon); padding:0.3em 0.7em; border-radius:2px;
+  }
+  .itin-title{ font-family:var(--display); font-weight:700; font-size:1.05rem; color:var(--ink); flex:1; }
+  .itin-plus{ margin-left:auto; font-size:1.4rem; color:var(--navy-purple); flex-shrink:0; transition:transform .25s; line-height:1; }
+  .itin-item.open .itin-plus{ transform:rotate(45deg); }
+  .itin-body{ display:none; padding:0 0 1.4rem 7.7rem; }
+  .itin-item.open .itin-body{ display:block; }
+  .itin-body p{ font-size:0.97rem; color:rgba(11,31,43,0.78); line-height:1.75; margin-bottom:0.7rem; }
+  .itin-body ul{ list-style:disc; padding-left:1.3rem; margin-bottom:0.7rem; }
+  .itin-body ul li{ font-size:0.97rem; color:rgba(11,31,43,0.78); line-height:1.75; margin-bottom:0.25rem; }
+  @media(max-width:600px){ .itin-body{ padding-left:0; } .itin-day-label{ min-width:auto; font-size:0.72rem; } }
+
+  /* ── pricing ── */
+  .pricing{ padding:5rem 0; background:var(--seafoam-100); }
+  .pricing-grid{ display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-top:2.4rem; }
+  @media(max-width:700px){ .pricing-grid{ grid-template-columns:1fr; } }
+  .price-card{
+    background:var(--white); border-radius:6px; border:1px solid var(--line);
+    padding:2.2rem 2rem; display:flex; flex-direction:column; gap:0.5rem;
+  }
+  .price-card.featured{ border-color:var(--navy-purple); border-width:2px; }
+  .price-card h3{ font-size:1.2rem; font-weight:800; color:var(--navy-purple); margin-bottom:0.3rem; }
+  .price-card .price-main{ font-size:2.2rem; font-weight:800; color:var(--ink); line-height:1; margin:0.6rem 0 0.2rem; }
+  .price-card .price-label{ font-size:0.82rem; color:rgba(11,31,43,0.55); margin-bottom:0.8rem; }
+  .price-card .price-sup{ font-size:0.92rem; color:rgba(11,31,43,0.65); padding:0.6rem 0; border-top:1px solid var(--line); margin-top:auto; }
+  .price-note{ margin-top:1.8rem; font-size:0.9rem; color:rgba(11,31,43,0.6); text-align:center; }
+
+  /* ── included / not included ── */
+  .incl-section{ padding:5rem 0; }
+  .incl-grid{ display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-top:2.4rem; align-items:start; }
+  @media(max-width:750px){ .incl-grid{ grid-template-columns:1fr; } }
+  .incl-col h3{ font-size:1.05rem; font-weight:700; margin-bottom:1.2rem; }
+  .incl-col ul{ list-style:none; padding:0; }
+  .incl-col ul li{ display:flex; gap:0.7rem; align-items:flex-start; font-size:0.93rem; color:rgba(11,31,43,0.78); line-height:1.6; margin-bottom:0.6rem; }
+  .incl-col ul li::before{ content:'✓'; color:#2d7a4f; font-weight:700; flex-shrink:0; margin-top:0.05em; }
+  .incl-col.not ul li::before{ content:'✕'; color:#b94040; }
+  .incl-col.not ul li{ color:rgba(11,31,43,0.68); }
+
+  /* ── flights ── */
+  .flights-section{ padding:5rem 0; background:var(--navy-purple); color:var(--white); }
+  .flights-section .section-head h2{ color:var(--white); }
+  .flights-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:2rem; }
+  @media(max-width:700px){ .flights-grid{ grid-template-columns:1fr; } }
+  .flight-card{
+    background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14);
+    border-radius:6px; padding:1.3rem 1.5rem;
+  }
+  .flight-card .flight-date{ font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--lemon); margin-bottom:0.5rem; }
+  .flight-card .flight-route{ font-size:1.05rem; font-weight:700; margin-bottom:0.3rem; }
+  .flight-card .flight-detail{ font-size:0.87rem; color:rgba(255,255,255,0.7); }
+
+  /* ── conditions ── */
+  .conditions-section{ padding:5rem 0; }
+  .conditions-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; margin-top:2rem; }
+  .cond-card{
+    background:var(--white); border:1px solid var(--line); border-radius:6px;
+    padding:1.6rem 1.4rem; text-align:center;
+  }
+  .cond-card .cond-val{ font-size:1.7rem; font-weight:800; color:var(--navy-purple); line-height:1; margin-bottom:0.4rem; }
+  .cond-card .cond-label{ font-size:0.85rem; color:rgba(11,31,43,0.6); }
+
+  /* ── travel info ── */
+  .travel-info{ padding:5rem 0; background:var(--seafoam-100); }
+  .travel-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.4rem; margin-top:2rem; }
+  .travel-card{
+    background:var(--white); border:1px solid var(--line); border-radius:6px;
+    padding:1.4rem 1.5rem;
+  }
+  .travel-card h4{ font-size:0.9rem; font-weight:700; color:var(--navy-purple); margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.06em; }
+  .travel-card p{ font-size:0.92rem; color:rgba(11,31,43,0.75); line-height:1.6; }
+
+  /* ── highlights ── */
+  .highlights{ padding:5rem 0; }
+  .hl-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin-top:2rem; }
+  .hl-item{ display:flex; gap:0.8rem; align-items:flex-start; background:var(--white); border:1px solid var(--line); border-radius:6px; padding:1rem 1.2rem; }
+  .hl-star{ color:var(--gold-accent); font-size:1.1rem; flex-shrink:0; margin-top:0.1em; }
+  .hl-item p{ font-size:0.93rem; color:rgba(11,31,43,0.82); line-height:1.55; }
+
+</style>
 </head>
 <body>
 
@@ -644,194 +739,335 @@
   </div>
 </header>
 
-
 <!-- ============ PAGE HEADER ============ -->
 <section class="page-header">
-  <img src="https://images.unsplash.com/photo-1723167131720-161f9bcdff97?q=80&w=2400&auto=format&fit=crop" alt="Sunlit cenote cave in Mexico&#39;s Yucatán Peninsula">
+  <img src="assets/images/cenote-cave-mexico.jpg" alt="Sunlit cenote cave in Mexico's Yucatán Peninsula">
   <div class="page-header-overlay"></div>
   <div class="wrap page-header-inner">
     <div>
-      <h1 data-gr="Περιπέτεια Καταδύσεων στο Μεξικό — Καγκούν, Κοζουμέλ &amp; Γιουκατάν">Mexico Diving Adventure — Cancún, Cozumel &amp; Yucatán</h1>
-      <p class="sub" data-gr="10 ημέρες · 19–28 Μαρτίου 2027 · Ομαδική Αναχώρηση · Μέγιστο 12 δύτες">10 days · 19–28 March 2027 · Group departure · Max 12 divers</p>
+      <h1>Mexico Diving Adventure: Explore Cancún, Cozumel &amp; Yucatán</h1>
+      <p class="sub">19–28 March 2027 &nbsp;·&nbsp; 10 days &nbsp;·&nbsp; Group departure &nbsp;·&nbsp; Max 12 divers</p>
     </div>
   </div>
 </section>
 
-<!-- ============ TRIP OVERVIEW ============ -->
-<section class="narrative">
+<!-- ============ ITINERARY ============ -->
+<section class="itinerary">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Day-by-Day Itinerary</h2>
+      <p style="margin-top:0.8rem; color:rgba(11,31,43,0.65); font-size:1rem;">* Dive sites may change depending on weather, conditions, and group level.</p>
+    </div>
+    <div class="itin-list reveal">
+
+      <div class="itin-item">
+        <button class="itin-btn">
+          <span class="itin-day-label">Day 1 · 19 Mar</span>
+          <span class="itin-title">Departure from Athens</span>
+          <span class="itin-plus">+</span>
+        </button>
+        <div class="itin-body">
+          <p>We meet at Athens International Airport and begin our journey with a flight to Istanbul, followed by our connection to Cancún.</p>
+        </div>
+      </div>
+
+      <div class="itin-item">
+        <button class="itin-btn">
+          <span class="itin-day-label">Day 2 · 20 Mar</span>
+          <span class="itin-title">Arrival in Cancún &amp; Food Tour</span>
+          <span class="itin-plus">+</span>
+        </button>
+        <div class="itin-body">
+          <p>We land in Cancún at 12:45 p.m., meet our local partner, and transfer to our hotel. After check-in, we dive straight into Mexican culture with a guided Food Tour, tasting authentic local dishes. Evening free for rest or exploring the area.</p>
+        </div>
+      </div>
+
+      <div class="itin-item">
+        <button class="itin-btn">
+          <span class="itin-day-label">Day 3 · 21 Mar</span>
+          <span class="itin-title">Bull Shark Dive &amp; Transfer to Cozumel</span>
+          <span class="itin-plus">+</span>
+        </button>
+        <div class="itin-body">
+          <p>After breakfast, we check out and head for our first diving adventure: a two-tank Bull Shark Dive — an unforgettable experience. After diving, we travel to Cozumel, where we'll stay for the next three nights. Evening free for strolling and relaxing.</p>
+        </div>
+      </div>
+
+      <div class="itin-item">
+        <button class="itin-btn">
+          <span class="itin-day-label">Day 4 · 22 Mar</span>
+          <span class="itin-title">Full-Day Diving in Cozumel + Night Dive</span>
+          <span class="itin-plus">+</span>
+        </button>
+        <div class="itin-body">
+          <p>Today we explore the vibrant reefs of Cozumel — among the most spectacular in the Caribbean. Two daytime dives reveal colorful coral formations and abundant marine life. At sunset, we head back into the water for a night dive, discovering the reef's nocturnal world.</p>
+        </div>
+      </div>
+
+      <div class="itin-item">
+        <button class="itin-btn">
+          <span class="itin-day-label">Day 5 · 23 Mar</span>
+          <span class="itin-title">Full-Day Diving in Cozumel</span>
+          <span class="itin-plus">+</span>
+        </button>
+        <div class="itin-body">
+          <p>Another day of diving in Cozumel, this time exploring a different reef system. With a bit of luck, we may encounter the beautiful eagle rays that visit the area during this season.</p>
+        </div>
+      </div>
+
+      <div class="itin-item">
+        <button class="itin-btn">
+          <span class="itin-day-label">Day 6 · 24 Mar</span>
+          <span class="itin-title">Cenote The Pit &amp; Car Wash + Transfer to Playa del Carmen</span>
+          <span class="itin-plus">+</span>
+        </button>
+        <div class="itin-body">
+          <p>We say goodbye to Cozumel and take the ferry to Playa del Carmen. There, we experience two of the region's most iconic cenotes:</p>
+          <ul>
+            <li><strong>The Pit</strong> — dramatic light beams and deep cavern formations</li>
+            <li><strong>Car Wash</strong> — crystal-clear water and stunning decorations</li>
+          </ul>
+          <p>After diving, we check into our hotel in Playa del Carmen for three nights.</p>
+        </div>
+      </div>
+
+      <div class="itin-item">
+        <button class="itin-btn">
+          <span class="itin-day-label">Day 7 · 25 Mar</span>
+          <span class="itin-title">Cenotes Angelita &amp; Dream Gate</span>
+          <span class="itin-plus">+</span>
+        </button>
+        <div class="itin-body">
+          <p>A full day dedicated to two of the most unique cenotes:</p>
+          <ul>
+            <li><strong>Angelita</strong> — famous for its surreal hydrogen sulfide layer</li>
+            <li><strong>Dream Gate</strong> — one of the most beautiful cavern dives in the region</li>
+          </ul>
+          <p>These dives are magical and unforgettable.</p>
+        </div>
+      </div>
+
+      <div class="itin-item">
+        <button class="itin-btn">
+          <span class="itin-day-label">Day 8 · 26 Mar</span>
+          <span class="itin-title">Excursion to Chichén Itzá &amp; Valladolid</span>
+          <span class="itin-plus">+</span>
+        </button>
+        <div class="itin-body">
+          <p>A full-day excursion to Chichén Itzá, one of the New Seven Wonders of the World — an experience that combines history, culture, and the authentic atmosphere of Mexico. We visit the spectacular archaeological site, admire the iconic Temple of Kukulcán (El Castillo), and learn about the fascinating Mayan civilization.</p>
+          <p>Afterwards, we head to the charming colonial town of Valladolid on the Yucatán Peninsula — stroll through colorful streets, savor local cuisine, and experience the authentic side of Mexico away from the crowds.</p>
+        </div>
+      </div>
+
+      <div class="itin-item">
+        <button class="itin-btn">
+          <span class="itin-day-label">Day 9 · 27 Mar</span>
+          <span class="itin-title">Departure from Cancún</span>
+          <span class="itin-plus">+</span>
+        </button>
+        <div class="itin-body">
+          <p>After breakfast, we transfer to the airport and begin our journey back via Istanbul.</p>
+        </div>
+      </div>
+
+      <div class="itin-item">
+        <button class="itin-btn">
+          <span class="itin-day-label">Day 10 · 28 Mar</span>
+          <span class="itin-title">Arrival in Athens</span>
+          <span class="itin-plus">+</span>
+        </button>
+        <div class="itin-body">
+          <p>We arrive in Athens with our minds and cameras full of memories.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIGHLIGHTS ============ -->
+<section class="highlights" style="background:var(--seafoam-100);">
+  <div class="wrap">
+    <div class="section-head reveal"><h2>Trip Highlights</h2></div>
+    <div class="hl-grid reveal">
+      <div class="hl-item"><span class="hl-star">⭐</span><p>Dive with bull sharks in Playa del Carmen</p></div>
+      <div class="hl-item"><span class="hl-star">⭐</span><p>Explore the world-famous reefs of Cozumel</p></div>
+      <div class="hl-item"><span class="hl-star">⭐</span><p>5 full diving days including a night dive</p></div>
+      <div class="hl-item"><span class="hl-star">⭐</span><p>Discover the magical cenotes: The Pit, Car Wash, Angelita, Dream Gate</p></div>
+      <div class="hl-item"><span class="hl-star">⭐</span><p>Cancún Food Tour with authentic Mexican flavors</p></div>
+      <div class="hl-item"><span class="hl-star">⭐</span><p>Visit Chichén Itzá, one of the New 7 Wonders of the World</p></div>
+      <div class="hl-item"><span class="hl-star">⭐</span><p>Hand-picked 4-star hotels throughout the trip</p></div>
+      <div class="hl-item"><span class="hl-star">⭐</span><p>Travel with a small group of like-minded divers</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY MEXICO ============ -->
+<section class="plain-section">
   <div class="wrap">
     <div class="narrative-grid">
       <div class="narrative-inner reveal">
-        <p data-gr="10 ημέρες ομαδικής καταδυτικής περιπέτειας στην καραϊβική ακτή του Μεξικού, που καλύπτει τρεις από τους πιο εμβληματικούς καταδυτικούς προορισμούς της Αμερικής.">A 10-day group diving trip through Mexico&#39;s Caribbean coast, covering three of the most iconic diving destinations in the Americas — the cenotes of the Yucatán Peninsula, the coral gardens of Cozumel, and the reef system around Cancún.</p>
-        <p data-gr="Από τα κρυστάλλινα υπόγεια συστήματα σπηλαίων γλυκού νερού των σενότε έως τους θρυλικούς τοίχους κοραλλιών του Κοζουμέλ, αυτό το ταξίδι είναι σχεδιασμένο για να σας δείξει το Μεξικό όπως το βλέπουν λίγοι.">From the crystal-clear freshwater cave systems of the cenotes to the legendary coral walls of Cozumel, this trip is designed to show you Mexico as few visitors ever see it. Our professional dive guide handles every underwater detail; you just need to show up ready to explore.</p>
-        <p data-gr="Διαθέσιμο σε δύτες από επίπεδο Open Water και άνω (ορισμένα σενότε απαιτούν Advanced Open Water). Ομάδα μέχρι 12 δύτες.">Available to Open Water certified divers and above (some cenotes require Advanced Open Water). Group size limited to 12 divers for a premium, personal experience.</p>
-        <a href="booking.html" class="btn btn-solid" data-gr="Κάντε Κράτηση">Book This Trip</a>
+        <div class="section-head" style="margin-bottom:1.4rem;"><h2>🌴 Why Mexico?</h2></div>
+        <p style="font-size:1.05rem; color:rgba(11,31,43,0.8); line-height:1.75;">Mexico is one of the world's most diverse diving destinations — home to Caribbean reefs bursting with life, mysterious cenotes with crystal-clear visibility, and vibrant culture, food, and history. This journey blends adventure, exploration, and authentic local experiences, designed for divers who want more than just a trip: they want a story.</p>
       </div>
       <div class="narrative-img reveal">
-        <img src="https://images.unsplash.com/photo-1723167131720-161f9bcdff97?q=80&w=900&auto=format&fit=crop" alt="Diver descending into a sunlit Mexican cenote" loading="lazy">
+        <img src="assets/images/cenote-cave-mexico.jpg" alt="Diver in a sunlit Mexican cenote" loading="lazy">
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ TRIP HIGHLIGHTS ============ -->
-<section class="why">
-  <div class="wrap">
-    <div class="section-head reveal"><h2 data-gr="Γιατί αυτό το Ταξίδι">Why this trip</h2></div>
-    <div class="why-list">
-      <div class="why-row reveal">
-        <span class="num">01</span>
-        <div class="content">
-          <h3 data-gr="Κατάδυση σε Σενότε">Cenote diving</h3>
-          <p data-gr="Εξερευνήστε τα κρυστάλλινα υπόγεια συστήματα σπηλαίων γλυκού νερού της Χερσονήσου Γιουκατάν — μια εμπειρία σε αντίθεση με κάθε άλλη θαλάσσια κατάδυση. Ακτίνες φωτός κόβουν το διαυγές γλυκό νερό, φωτίζοντας τεράστιες σπηλαιώδεις αίθουσες.">Explore the crystal-clear freshwater cave systems of the Yucatán Peninsula — an experience unlike any ocean dive. Shafts of light cut through translucent fresh water, illuminating vast cavern chambers.</p>
-        </div>
-      </div>
-      <div class="why-row reveal">
-        <span class="num">02</span>
-        <div class="content">
-          <h3 data-gr="Καταδύσεις Τοίχου στο Κοζουμέλ">Cozumel wall dives</h3>
-          <p data-gr="Το Κοζουμέλ είναι παγκοσμίως αναγνωρισμένο για τους κάθετους κοραλλιένιους τοίχους του, τα αδύναμα ρεύματα που μεταφέρουν δύτες παρά από πολύχρωμα κοράλλια, αετομαγρίδες και χελώνες.">Cozumel is world-renowned for its vertical coral walls, gentle drift currents that carry divers past vibrant coral, eagle rays, and sea turtles. Palancar Reef and Santa Rosa Wall are among the most spectacular dive sites on the planet.</p>
-        </div>
-      </div>
-      <div class="why-row reveal">
-        <span class="num">03</span>
-        <div class="content">
-          <h3 data-gr="Κανκούν — Ύφαλος και Ιστορία">Cancún reef &amp; history</h3>
-          <p data-gr="Καταδυθείτε ή κολυμπήστε με αναπνευστήρα στα ρηχά σκοπέλια γύρω από το Κανκούν, και ανακαλύψτε την υποβρύχια γλυπτική γκαλερί MUSA — ένα μοναδικό μουσείο που συνδυάζει τέχνη και την αποκατάσταση κοραλλιογενών υφάλων.">Dive or snorkel the shallow reefs around Cancún and discover the MUSA underwater sculpture gallery — a unique museum combining art and coral reef restoration. Hundreds of life-size sculptures colonised by marine life.</p>
-        </div>
-      </div>
-      <div class="why-row reveal">
-        <span class="num">04</span>
-        <div class="content">
-          <h3 data-gr="Προαιρετική Εκδρομή στο Τσιτσέν Ιτζά">Optional Chichen Itzá excursion</h3>
-          <p data-gr="Αφιερώστε μία ημέρα για να επισκεφθείτε τον αρχαιολογικό χώρο της Μάγια του Τσιτσέν Ιτζά — ένα από τα νέα θαύματα του κόσμου — κατά τη διάρκεια μιας από τις μη καταδυτικές ημέρες.">Spend one day visiting the ancient Maya archaeological site of Chichen Itzá — one of the New Seven Wonders of the World — during one of the non-diving days. An unforgettable complement to the underwater adventure.</p>
-        </div>
-      </div>
-      <div class="why-row reveal">
-        <span class="num">05</span>
-        <div class="content">
-          <h3 data-gr="Ένα Ταξίδι, Πλήρως Διαχειρισμένο">One trip, fully managed</h3>
-          <p data-gr="Από τις πτήσεις από την Αθήνα έως τον επαγγελματία οδηγό κατάδυσης, το εξοπλισμό, τα ξενοδοχεία και τις μεταφορές — εμείς φροντίζουμε για όλα. Χρειάζεται μόνο να φτάσετε.">From flights from Athens to your professional dive guide, equipment, hotels, and airport transfers — we take care of every detail. You arrive; we handle the rest.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DIVE SITES ============ -->
-<section class="regions">
+<!-- ============ DIVING CONDITIONS ============ -->
+<section class="conditions-section" style="background:var(--seafoam-100);">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2 data-gr="Τι Θα Καταδυθείτε">What you'll dive</h2>
-      <p style="font-size:1.05rem; color:rgba(11,31,43,0.78); margin-top:1rem;" data-gr="Τρεις ξεχωριστές εμπειρίες κατάδυσης, η κάθε μία μοναδική.">Three distinct diving experiences, each one remarkable in its own right.</p>
+      <h2>🌊 Diving Conditions in March</h2>
     </div>
-    <div class="region-rows">
-      <div class="region-row reveal">
-        <div class="region-img">
-          <img src="https://images.unsplash.com/photo-1723167131720-161f9bcdff97?q=80&w=1000&auto=format&fit=crop" alt="Diver in a sunlit Mexican cenote" loading="lazy">
-        </div>
-        <div class="region-content">
-          <span class="region-num">01</span>
-          <h3 data-gr="Σενότε της Χερσονήσου Γιουκατάν">Yucatán Cenotes</h3>
-          <p data-gr="Τα σενότε είναι φυσικές λακκούβες ή σπηλιές που δημιουργήθηκαν από την κατάρρευση ασβεστολιθικού βράχου. Συνδεδεμένα σε τεράστια υπόγεια συστήματα, τα cenotes Gran Cenote και Dos Ojos ανήκουν στα ομορφότερα κατάδυση στη φύση. Ορισμένοι χώροι απαιτούν πιστοποιητικό Advanced Open Water.">The cenotes are natural sinkholes or caves formed by the collapse of limestone bedrock. Connected into vast underground systems, Gran Cenote and Dos Ojos rank among the most beautiful dives in nature. Some sites require Advanced Open Water certification.</p>
-        </div>
+    <div class="conditions-grid reveal">
+      <div class="cond-card">
+        <div class="cond-val">26–28°C</div>
+        <div class="cond-label">Sea temperature</div>
       </div>
-      <div class="region-row reveal">
-        <div class="region-img">
-          <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?q=80&w=1000&auto=format&fit=crop" alt="Diver among vibrant coral in Cozumel" loading="lazy">
-        </div>
-        <div class="region-content">
-          <span class="region-num">02</span>
-          <h3 data-gr="Κοζουμέλ — Τοίχοι και Drift Diving">Cozumel — Walls &amp; drift diving</h3>
-          <p data-gr="Η ύφαλος Παλανκάρ, ο τοίχος Σάντα Ρόζα και ο Κήπος των Εδέμ είναι μερικοί από τους πιο γνωστούς χώρους κατάδυσης στον κόσμο. Τα ρεύματα είναι ήπια και τα νερά θερμά (27–29°C), κατάλληλα για όλα τα επίπεδα.">Palancar Reef, Santa Rosa Wall, and the Garden of Eden are among the most celebrated dive sites in the world. Currents are gentle and waters warm (27–29°C), suitable for all certification levels. Expect eagle rays, sea turtles, moray eels, and towering coral formations.</p>
-        </div>
+      <div class="cond-card">
+        <div class="cond-val">24–25°C</div>
+        <div class="cond-label">Cenote temperature</div>
       </div>
-      <div class="region-row reveal">
-        <div class="region-img">
-          <img src="https://images.unsplash.com/photo-1682695796497-31a44224d6d6?q=80&w=1000&auto=format&fit=crop" alt="Coral reef with tropical fish in Cancún" loading="lazy">
-        </div>
-        <div class="region-content">
-          <span class="region-num">03</span>
-          <h3 data-gr="Κανκούν — Σκοπέλοι και MUSA">Cancún — Reefs &amp; MUSA</h3>
-          <p data-gr="Ρηχοί τροπικοί σκοπέλοι ιδανικοί για καταδύσεις open water, συν το MUSA — ένα υποβρύχιο μουσείο γλυπτικής με πάνω από 500 έργα τέχνης που έχουν αποικηθεί από κοράλλια και θαλάσσια ζωή. Μοναδική εμπειρία που συνδυάζει τέχνη και φύση.">Shallow tropical reefs ideal for open water dives, plus the MUSA — an underwater sculpture museum with over 500 works of art colonised by coral and marine life. A unique experience combining art and nature unlike anything else in the diving world.</p>
-        </div>
+      <div class="cond-card">
+        <div class="cond-val">20–30+ m</div>
+        <div class="cond-label">Sea visibility</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-val">40+ m</div>
+        <div class="cond-label">Cenote visibility</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-val">27–30°C</div>
+        <div class="cond-label">Air temperature</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-val">Low</div>
+        <div class="cond-label">Rainfall — ideal for diving</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ WHAT'S INCLUDED ============ -->
-<section class="plain-section alt">
+<!-- ============ PRICING ============ -->
+<section class="pricing">
   <div class="wrap">
-    <div class="narrative-grid">
-      <div class="reveal">
-        <div class="section-head" style="margin-bottom:1.8rem;"><h2 data-gr="Τι Περιλαμβάνεται">What&#39;s included</h2></div>
-        <div class="body-copy">
-          <p data-gr="Το πακέτο σας καλύπτει τα πάντα από την Αθήνα και πίσω.">Your package covers everything from Athens and back.</p>
-          <p data-gr="Επιστροφή πτήσεις από Αθήνα · 9 διανυκτερεύσεις σε ξενοδοχεία 4* · Πρωινό καθημερινά · Καθοδηγούμενες καταδύσεις (4 ημέρες, 2 καταδύσεις/ημέρα) · Ενοικίαση εξοπλισμού κατάδυσης · Επαγγελματίας οδηγός κατάδυσης · Μεταφορά αεροδρομίου · Βοήθεια ταξιδιού.">Return flights from Athens · 9 nights accommodation (4-star hotels) · Daily breakfast · Guided diving (4 days, 2 dives/day) · Dive equipment rental · Professional dive guide · Airport transfers · Travel assistance throughout.</p>
-          <p data-gr="Η τιμή ξεκινά από €3.490 ανά άτομο βάσει διπλής κατοχής.">Price from <strong>€3,490 per person</strong> based on double occupancy. Single supplement available on request.</p>
-        </div>
+    <div class="section-head reveal"><h2>Packages &amp; Pricing</h2></div>
+    <div class="pricing-grid reveal">
+      <div class="price-card featured">
+        <h3>Divers Package</h3>
+        <div class="price-main">3.990€</div>
+        <div class="price-label">per person · double/twin room</div>
+        <div class="price-sup">Single supplement: +550€</div>
       </div>
-      <div class="narrative-img reveal">
-        <img src="https://images.unsplash.com/photo-1682687981907-170c006e3744?q=80&w=900&auto=format&fit=crop" alt="Divers preparing equipment on a boat" loading="lazy">
+      <div class="price-card">
+        <h3>Non-Divers Package</h3>
+        <div class="price-main">3.150€</div>
+        <div class="price-label">per person · double/twin room</div>
+        <div class="price-sup">Single supplement: +550€</div>
+      </div>
+    </div>
+    <p class="price-note reveal">Joining from another country? Ask for a package price with flights excluded.</p>
+  </div>
+</section>
+
+<!-- ============ INCLUDED / NOT INCLUDED ============ -->
+<section class="incl-section">
+  <div class="wrap">
+    <div class="section-head reveal"><h2>What's Included</h2></div>
+    <div class="incl-grid reveal">
+      <div class="incl-col">
+        <h3>Included</h3>
+        <ul>
+          <li><span>Air tickets from/to Athens (Turkish Airlines) with 2 checked bags (23 kg each), 1 carry-on (8 kg), 1 personal item per passenger</span></li>
+          <li><span>1 night in a 4-star hotel in Cancún</span></li>
+          <li><span>3 nights in a 4-star hotel in Cozumel</span></li>
+          <li><span>3 nights in a 4-star hotel in Playa del Carmen</span></li>
+          <li><span>Daily breakfast</span></li>
+          <li><span>All transfers as mentioned in the programme</span></li>
+          <li><span>Ferry tickets to/from Cozumel</span></li>
+          <li><span>Cancún Food Tour</span></li>
+          <li><span>Guided excursion to Chichén Itzá with tequila tasting</span></li>
+          <li><span>5 diving days: 10 daytime dives + 1 night dive</span></li>
+          <li><span>5 meals/snacks on diving days</span></li>
+          <li><span>Weights &amp; belt · Air tanks &amp; refills</span></li>
+          <li><span>Tour leader from our agency &amp; dive group leader from our dive centre</span></li>
+          <li><span>Interamerican travel insurance</span></li>
+          <li><span>All taxes &amp; airport taxes</span></li>
+        </ul>
+      </div>
+      <div class="incl-col not">
+        <h3>Not Included (optional supplements)</h3>
+        <ul>
+          <li><span>DAN Dive Insurance — €35 for the entire trip</span></li>
+          <li><span>Full scuba diving equipment (excl. dive computer) — €100 for the entire trip</span></li>
+          <li><span>Dive computer — €50 for the entire trip (limited availability)</span></li>
+          <li><span>Nitrox gas mix — €15 (not considered necessary)</span></li>
+          <li><span>Anything not explicitly listed under "Included"</span></li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ TRIP AT A GLANCE ============ -->
-<section class="plain-section">
+<!-- ============ FLIGHTS ============ -->
+<section class="flights-section">
   <div class="wrap">
-    <div class="section-head reveal"><h2 data-gr="Το Ταξίδι με μια Ματιά">Trip at a glance</h2></div>
-    <div class="reveal">
-      <div class="cert-list">
-        <div class="cert-item">
-          <div class="tick">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-          <h3 data-gr="Ημερομηνίες">Dates</h3>
-          <p data-gr="19–28 Μαρτίου 2027 (10 ημέρες)">19–28 March 2027 (10 days)</p>
-        </div>
-        <div class="cert-item">
-          <div class="tick">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-          <h3 data-gr="Επίπεδο Κατάδυσης">Dive level</h3>
-          <p data-gr="Ελάχιστο Open Water (ορισμένα σενότε απαιτούν Advanced Open Water)">Open Water minimum (some cenotes require Advanced Open Water)</p>
-        </div>
-        <div class="cert-item">
-          <div class="tick">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-          <h3 data-gr="Μέγεθος Ομάδας">Group size</h3>
-          <p data-gr="Μέγιστο 12 δύτες">Maximum 12 divers</p>
-        </div>
+    <div class="section-head reveal">
+      <h2>✈️ Flights — Turkish Airlines</h2>
+    </div>
+    <div class="flights-grid reveal">
+      <div class="flight-card">
+        <div class="flight-date">19 March 2027</div>
+        <div class="flight-route">Athens → Istanbul</div>
+        <div class="flight-detail">TK1846 &nbsp;·&nbsp; 21:40 – 00:20+1</div>
       </div>
-      <p style="margin-top:1.8rem;" data-gr="Ενδιαφέρεστε να κλείσετε θέση ή έχετε ερωτήσεις; Επικοινωνήστε μαζί μας σήμερα — οι θέσεις είναι περιορισμένες.">Interested in securing your place or have questions? Reach out today — spots are limited and filling fast.</p>
+      <div class="flight-card">
+        <div class="flight-date">20 March 2027</div>
+        <div class="flight-route">Istanbul → Cancún</div>
+        <div class="flight-detail">TK0181 &nbsp;·&nbsp; 01:50 – 12:45</div>
+      </div>
+      <div class="flight-card">
+        <div class="flight-date">27 March 2027</div>
+        <div class="flight-route">Cancún → Istanbul</div>
+        <div class="flight-detail">TK0181 &nbsp;·&nbsp; 14:30 – 10:35+1</div>
+      </div>
+      <div class="flight-card">
+        <div class="flight-date">28 March 2027</div>
+        <div class="flight-route">Istanbul → Athens</div>
+        <div class="flight-detail">TK1849 &nbsp;·&nbsp; 13:20 – 14:50</div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="faq">
+<!-- ============ TRAVEL INFO ============ -->
+<section class="travel-info">
   <div class="wrap">
-    <div class="section-head reveal"><h2 data-gr="Συχνές Ερωτήσεις">Frequently asked questions</h2></div>
-    <div class="faq-list reveal">
-      <div class="faq-item">
-        <button class="faq-q" data-gr="Χρειάζομαι πιστοποιητικό Advanced Open Water για τα σενότε;+">Do I need an Advanced Open Water cert for the cenotes?<span class="plus">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p data-gr="Ορισμένα σενότε (ιδίως τα πιο βαθιά σπήλαια) απαιτούν Advanced Open Water. Διαθέτουμε επίσης χώρους κατάλληλους για δύτες επιπέδου Open Water. Πείτε μας το επίπεδό σας και θα σχεδιάσουμε ανάλογα.">Some cenotes (particularly the deeper cave sections) require Advanced Open Water. We also have sites suitable for Open Water divers. Tell us your certification level and we&#39;ll plan accordingly — or you can upgrade before departure.</p></div></div>
+    <div class="section-head reveal"><h2>Important Travel Information</h2></div>
+    <div class="travel-grid reveal">
+      <div class="travel-card">
+        <h4>Diving Level</h4>
+        <p>Minimum Advanced or Deep certification. Cavern certification is not required for cenotes but is beneficial.</p>
       </div>
-      <div class="faq-item">
-        <button class="faq-q" data-gr="Τι καιρό να αναμένω τον Μάρτιο;+">What's the weather like in Mexico in March?<span class="plus">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p data-gr="Ο Μάρτιος είναι εξαιρετικός μήνας — ηλιόλουστος, ζεστός (28–32°C αέρα) με ελάχιστες βροχές. Η θερμοκρασία θάλασσας είναι 26–28°C. Εκτός της αιχμής του τουρισμού, άρα λιγότερα πλήθη.">March is an excellent month — sunny, warm (28–32°C air temperature) with minimal rainfall. Sea temperature is 26–28°C. It&#39;s outside peak tourist season, meaning fewer crowds at both dive sites and cultural attractions.</p></div></div>
+      <div class="travel-card">
+        <h4>Weather in March</h4>
+        <p>27–30°C, low rainfall. Sea temperature 26–28°C. Excellent diving conditions.</p>
       </div>
-      <div class="faq-item">
-        <button class="faq-q" data-gr="Τι περιλαμβάνεται στα γεύματα;+">What meals are included?<span class="plus">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p data-gr="Το πρωινό περιλαμβάνεται καθημερινά στα ξενοδοχεία σας. Τα μεσημεριανά και βραδινά δεν περιλαμβάνονται, δίνοντάς σας την ευελιξία να εξερευνήσετε την τοπική γαστρονομία — από τρύπες δρόμου με tacos μέχρι φρέσκα θαλασσινά στην παραλία.">Daily breakfast is included at your hotels. Lunches and dinners are not included, giving you the flexibility to explore local food — from street tacos to fresh seafood on the beach.</p></div></div>
+      <div class="travel-card">
+        <h4>Clothing</h4>
+        <p>Light clothing. Reef-safe sunscreen required.</p>
       </div>
-      <div class="faq-item">
-        <button class="faq-q" data-gr="Τι γίνεται αν δεν είμαι έτοιμος για αρκετές καταδύσεις;+">What if I'm not ready for all the dives?<span class="plus">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p data-gr="Δεν υπάρχει υποχρέωση κατάδυσης σε κάθε χώρο. Μερικά μέλη της ομάδας επιλέγουν να κολυμπήσουν με αναπνευστήρα ή να χαλαρώσουν στη ζούγκλα ή την παραλία κατά τη διάρκεια ορισμένων ημερών. Ο ρυθμός είναι δικός σας.">There&#39;s no obligation to dive every site. Some group members choose to snorkel or relax at the beach or jungle during certain days. The pace is yours to set — we&#39;re there to support whatever experience you want.</p></div></div>
+      <div class="travel-card">
+        <h4>Local Culture</h4>
+        <p>Friendly locals, excellent cuisine. Avoid tap water.</p>
+      </div>
+      <div class="travel-card">
+        <h4>Entry Requirements</h4>
+        <p>Passport valid for at least 6 months after travel. No visa required for Greek citizens.</p>
       </div>
     </div>
   </div>
@@ -841,19 +1077,18 @@
 <section class="final-cta">
   <div class="wrap cta-grid reveal">
     <div class="cta-text">
-      <h2 data-gr="Κλείστε τη θέση σας για το Μεξικό">Secure your place in Mexico</h2>
-      <p data-gr="Μόνο 12 θέσεις διαθέσιμες για αυτή την ομαδική αναχώρηση του Μαρτίου 2027. Πάρτε επικοινωνία με την ομάδα μας για να ξεκινήσετε τη διαδικασία κράτησης.">Only 12 places on this March 2027 group departure. Get in touch with our team to start the booking process — or book directly online.</p>
+      <h2>🌟 Ready to Join the Adventure?</h2>
+      <p>Mexico awaits — cenotes, sharks, reefs, culture, and the warm spirit of the Yucatán. A journey designed for divers who want something extraordinary.</p>
       <div class="ctas">
-        <a href="booking.html" class="btn btn-solid" data-gr="Κάντε Κράτηση">Book This Trip</a>
-        <a href="contact-us.html" class="btn btn-ghost" data-gr="Επικοινωνήστε μαζί μας">Ask a question</a>
+        <a href="contact-us.html" class="btn btn-solid">Contact us to book your spot</a>
+        <a href="booking.html" class="btn btn-ghost">Book This Trip</a>
       </div>
     </div>
     <div class="cta-media">
-      <img src="https://images.unsplash.com/photo-1682695796497-31a44224d6d6?q=80&w=1400&auto=format&fit=crop" alt="Diver silhouetted against light in clear blue water" loading="lazy">
+      <img src="assets/images/cenote-cave-mexico.jpg" alt="Diver silhouetted in a sunlit cenote" loading="lazy">
     </div>
   </div>
 </section>
-
 
 
 <footer>
@@ -880,7 +1115,15 @@
         <ul>
           <li><a href="contact-us.html" data-gr="Επικοινωνία">Contact Us</a></li>
           <li><a href="booking.html" data-gr="Κράτηση">Book Now</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
         </ul>
+        <div class="footer-contact-info">
+          <p><strong>Email:</strong> info@divingjourneys.com</p>
+          <p><strong>Tel:</strong> +30 693 239 8258</p>
+          <p>Mon–Fri, 9:00 AM–6:00 PM EET</p>
+          <p>We operate exclusively digitally.</p>
+        </div>
         <div class="footer-social">
           <a href="https://www.instagram.com/divingjourneys/" aria-label="Instagram" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
@@ -899,13 +1142,22 @@
     </div>
     <div class="footer-bottom">
       <span>© Diving Journeys</span>
-      <span data-gr="Αδειοδοτημένος Ελληνικός Τουριστικός Οργανισμός<span class=&quot;dot&quot;>·</span>MHTE 0260Ε70000055800">Licensed Greek Travel Operator<span class="dot">·</span>MHTE 0260Ε70000055800</span>
+      <span data-gr="Αδειοδοτημένος Ελληνικός Τουριστικός Οργανισμός<span class=&quot;dot&quot;>·</span>MHTE 0260Ε70000055800">Licensed Greek Tour Operator<span class="dot">·</span>MHTE 0260Ε70000055800</span>
     </div>
   </div>
 </footer>
 
 <script>
 
+
+  
+  // ── itinerary accordion ──
+  document.querySelectorAll('.itin-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.itin-item');
+      item.classList.toggle('open');
+    });
+  });
 
   // ---- core elements ----
   const navLinks = document.getElementById('navLinks');
